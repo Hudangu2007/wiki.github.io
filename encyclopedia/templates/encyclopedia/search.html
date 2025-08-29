@@ -1,0 +1,16 @@
+{% extends "encyclopedia/layout.html" %}
+
+{% block title %}
+    Search
+{% endblock %}
+
+{% block body %}
+    <h1>All Pages Matching Queries</h1>
+
+    <ul>
+        {% for content in contents %}
+            <li><a href = "{% url 'encyclopedia:entry' content%}">{{ content }}</a></li>
+        {% endfor %}
+    </ul>
+
+{% endblock %}

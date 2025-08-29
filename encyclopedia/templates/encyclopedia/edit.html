@@ -1,0 +1,17 @@
+{% extends "encyclopedia/layout.html" %}
+
+{% block title %}
+    Edit markdown
+{% endblock %}
+
+{% block body %}
+    <h1>You are editing the markdown of entry {{entry}}</h1>
+    <form action = "encyclopedia/edit/{{entry}}" method = "post">
+    <textarea name = "edit_markdown" class = "edit_markdown">
+        {{link}}
+    </textarea>
+        {% csrf_token %}
+        <input type = "submit">
+        <a href="encycloepedia/edit/{{entry}}" class="btn btn-secondary ml-2">Cancel</a>
+    </form>
+{% endblock %}
